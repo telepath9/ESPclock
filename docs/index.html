@@ -41,16 +41,16 @@ body{
 }
 
 .flex_container{
-   width: 20%;
-   background: #FFD23F;
-   padding: 2% 2%;
-   display:flex;
+   display: flex;
    flex-direction:column;
+   width: min(22em, 80%);
+   background: #FFD23F;
+   padding: min(9%, 2em);
+   display:flex;
    text-align:left;
-   margin: 6% auto;
+   margin: min(10%, 5em) auto;
    border: 3px solid #000000; /*#d40228*/
    box-shadow: var(--brtshadow);
-
 }
 
 .wrapper1{
@@ -110,25 +110,33 @@ body{
   transform: translate(-1px, -1px);
 }
 
-#myfooter{
+#myMarquee{
    font-size: 30px;
    position: fixed;
    left: 0;
    bottom: 0;
-   width: 100%;
-   height: 4.5%;
+   
+   /*height: min(2em, 5%);*/
+   height: 2.5rem;
    background-color: #FFA552;
    color: #000000;
-   text-align: left;
-
+   /*text-align: right; /*il problema è qua!!!!!*/
+   
+   width: 100%;
+   overflow: hidden;
+   display: flex;
 }
 
 #footerText{
+   display: inline-block;
+   white-space: nowrap;
    animation-name: slidingText;
-   animation-duration: 25s;
+   animation-duration: 5s;
    animation-iteration-count:infinite ;
    animation-timing-function: linear ;
-
+   margin: 4px 0px;
+   width: max-content;
+   
 }
 
 a:link, a:visited {
@@ -137,7 +145,6 @@ a:link, a:visited {
   cursor: auto;
 }
 
-
 a:hover{
    color:#06d6a0;
    cursor: pointer;
@@ -145,29 +152,67 @@ a:hover{
 }
 
 @keyframes slidingText {
-  from {transform: translate(-50%);} /* moves the element 50px along the x-axis, and 0px along the y-axis */
-  to {transform: translate(100%);}
+  0% {transform: translateX(100%);} /* moves the element 50px along the x-axis, and 0px along the y-axis */
+  100% {transform: translateX(-100%);}
 }
+
+.p_fonts{
+   font-size: clamp(1.6rem , 1.4vw, 10rem);
+}
+
+/*------------------*/
+
+.marquee {
+   position: fixed;
+   left: 0;
+   bottom: 0;
+   display: inline-block;
+	overflow: hidden ;
+	white-space: nowrap ;
+	width: 100% ;
+   height: 2.5rem;
+   background-color: #FFA552;
+   color: #000000;
+}
+
+.marquee__item {
+   width:fit-content;
+   font-size: 30px;
+	animation-duration: 15s ;
+	animation-iteration-count: infinite ;
+	animation-name: marquee-content ;
+	animation-timing-function: linear ;
+	/*padding: 5px 15px 5px 15px ;*/
+   margin: 3px 0px;
+}
+
+	@keyframes marquee-content {
+	from {
+		transform: translateX( 200% );
+	}
+	to {
+		transform: translateX( -100% );
+	}
+} 
+
 
 </style>
 </head>
 <body>
 <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
 
-      <!--TRY vw (viewport) to scale!!!!!-->
    <div class="flex_container">
-      <a href="https://github.com/telepath9/ESPclock" style="text-indent: -5px ;font-size: 2.8vw; font-style:italic; font-family: Neuropol;line-height: 0.8;  letter-spacing: -2px;  "><b>ESPclock</b></a>
-      <p style="font-size: 3.91vw; line-height: 0.8; margin: 10px 0px 40px 0px; user-select: none;">Web Installer</p>
+      <a href="https://github.com/telepath9/ESPclock" style="text-indent: -5px ;font-size: clamp(3rem, 3.2vw, 4rem); font-style:italic; font-family: Neuropol;line-height: 0.8;  letter-spacing: -2px;  "><b>ESPclock</b></a>
+      <p style="font-size: clamp(3rem, 3.91vw, 6rem); line-height: 0.8; margin: 10px 0px 30px 0px; user-select: none;">Web Installer</p>
       <div class="wrapper1">
 
-                    <p style="font-size: 1.4vw;">1. Plug your <b>ESP32-C3</b> board</p>
-                    <label style="font-size: 1.4vw;" for="display">2. Select Display</label>
+                    <p class="p_fonts" >1. Plug your <b>ESP32-C3</b> or <b>ESP8266</b> board</p>
+                    <label class="p_fonts"  for="display">2. Select Display</label>
                     <select id="display" style="font-size: 20px; width: 100%; margin-bottom: 5%;" >
                     <option value="null">-</option>
-                    <option value="tm1637">TM1637</option>
-                    <option value="tm1652">TM1652</option>
+                    <option value="tm1637">TM1637 - 0.56"</option>
+                    <option value="tm1652">TM1652 - 0.8"</option>
                     </select>
-         <!--<p style="font-size: 1.4vw;">3. Install the firmware!</p>-->
          <esp-web-install-button manifest=""><button slot="activate" class="button" id="install">INSTALL</button>
       <!--   <p style="font-size: 1vw;">*At the moment it can only flash ESP32 firmwares. ESP8266 FIRMWAres coming soon...</p>-->
 
@@ -178,11 +223,13 @@ a:hover{
       </div>   
    </div>
 
-   <footer id="myfooter">
-      <!--<p style="margin: 10px auto 6px; line-height: 0.9;"><span style="color: #ff0000">ESPclock</span> and <span style="color: #ff0000">ESPclock Web Installer</span> are both projects made by <b>telepath</b><br>-->
-       <p id="footerText" style="margin: 10px auto 6px; line-height: 0.9;"><b>ESPclock</b> is a project made by <b>telepath</b> and <b>ESPclock Web Installer</b> is powered by ESP Web Tools<br>
-      </p>
-   </footer>
+
+<div class="marquee">
+		<div class="marquee__item">
+			ESPclock is a project made by telepath and ESPclock Web Installer is powered by ESP Web Tools
+		</div>
+   </div>
+
 
 <script>
   
