@@ -32,11 +32,11 @@
 }
 
 body{
-   background: #FFE0E0;
+   background-color: #FFA552;
    font-family: "Bebas Neue";
    font-weight: 400;
    font-size: 16px;
-   background-image: radial-gradient(#000000cd 1px, transparent 0);
+   background-image: radial-gradient(#000000cd 1px, #FFE0E0 0);
    background-size: 40px 40px;
 }
 
@@ -45,7 +45,7 @@ body{
    flex-direction:column;
    width: min(22em, 80%);
    background: #FFD23F;
-   padding: min(9%, 2em);
+   padding: min(6%, 2em);
    display:flex;
    text-align:left;
    margin: min(10%, 5em) auto;
@@ -73,7 +73,6 @@ body{
    margin: 20px 0px 0px 0px;
    cursor: pointer;
    transition: all 0.1s ease;
-   
 }
 
 .button:hover {
@@ -115,13 +114,9 @@ body{
    position: fixed;
    left: 0;
    bottom: 0;
-   
-   /*height: min(2em, 5%);*/
    height: 2.5rem;
    background-color: #FFA552;
    color: #000000;
-   /*text-align: right; /*il problema è qua!!!!!*/
-   
    width: 100%;
    overflow: hidden;
    display: flex;
@@ -136,7 +131,6 @@ body{
    animation-timing-function: linear ;
    margin: 4px 0px;
    width: max-content;
-   
 }
 
 a:link, a:visited {
@@ -160,8 +154,6 @@ a:hover{
    font-size: clamp(1.6rem , 1.4vw, 10rem);
 }
 
-/*------------------*/
-
 .marquee {
    position: fixed;
    left: 0;
@@ -177,18 +169,21 @@ a:hover{
 
 .marquee__item {
    width:fit-content;
-   font-size: 30px;
-	animation-duration: 15s ;
+	animation-duration: 18s ;
 	animation-iteration-count: infinite ;
 	animation-name: marquee-content ;
 	animation-timing-function: linear ;
-	/*padding: 5px 15px 5px 15px ;*/
-   margin: 3px 0px;
+
 }
 
-	@keyframes marquee-content {
+#marqueetext{
+    font-size: 30px;
+    margin: 3px 0px;
+}
+
+@keyframes marquee-content {
 	from {
-		transform: translateX( 200% );
+		transform: translateX( 100vw );
 	}
 	to {
 		transform: translateX( -100% );
@@ -202,13 +197,13 @@ a:hover{
 <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
 
    <div class="flex_container">
- 	  <a href="https://github.com/telepath9/ESPclock" style="text-indent: -5px; font-size: clamp(2.8rem, 3.2vw, 4rem); font-style:italic; font-family: Neuropol; line-height: 0.8; letter-spacing: -2px;">
+      <a href="https://github.com/telepath9/ESPclock" style="text-indent: -5px; font-size: clamp(2.8rem, 3.2vw, 4rem); font-style:italic; font-family: Neuropol; line-height: 0.8; letter-spacing: -2px;">
          <b>ESPclock</b>
-      </a> 
-	  <p style="font-size: clamp(3rem, 3.91vw, 6rem); line-height: 0.8; margin: 10px 0px 30px 0px; user-select: none;">Web Installer</p>
+      </a>
+      <p style="font-size: clamp(3rem, 3.91vw, 6rem); line-height: 0.8; margin: 10px 0px 30px 0px; user-select: none;">Web Installer</p>
       <div class="wrapper1">
 
-                    <p class="p_fonts" >1. Plug your <b>ESP32-C3</b> or <b>ESP8266</b> board</p>
+                    <p class="p_fonts" >1. Plug your <b>ESP32-C3</b> board</p>
                     <label class="p_fonts"  for="display">2. Select Display</label>
                     <select id="display" style="font-size: 20px; width: 100%; margin-bottom: 5%;" >
                     <option value="null">-</option>
@@ -228,8 +223,9 @@ a:hover{
 
 <div class="marquee">
 		<div class="marquee__item">
-			ESPclock is a project made by telepath and ESPclock Web Installer is powered by ESP Web Tools
-		</div>
+			<p id="marqueetext">ESPclock is a project made by <b>telepath</b> and ESPclock Web Installer is powered by ESP Web Tools
+            </p>
+      </div>
    </div>
 
 
