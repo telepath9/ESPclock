@@ -10,7 +10,7 @@
 
 @font-face {
   font-family: Neuropol; 
-  src: url("/NRX.ttf") format('truetype');
+  src: url("./NRX.ttf") format('truetype');
 }
 
 body{
@@ -362,13 +362,12 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     color: #AF63E4;
     background-color: #ae63e427;
     border-radius: 6px 25px 25px 6px  ;
-    
 }
 
 #save_custom_hr{
     width: 275px;
     padding: 0px;
-    margin: 8px 0px 0px;
+    margin: 8px 0px 0px ;
 }
 
 @keyframes onoff{
@@ -441,8 +440,6 @@ input[type="time"]::-webkit-calendar-picker-indicator {
   overflow: hidden;
   background-color: #f1f1f100;
   padding: 0px 19px 20px 19px;
-
-
 }
 
 .collapsible:after {
@@ -473,7 +470,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     display: flex;
     flex-direction: row;
     gap: 3px;
-    margin: 0px 0px 8px;
+    /*margin: 0px 0px 8px;*/
 }
 
 .auto_br_buttons{
@@ -481,14 +478,12 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     font-weight: 550;
     height: 40px;
     width: 136px;
-    /*padding: 0px 20px;*/
     color:#51A0DB;
     background-color: #1440616e;
     border: 1px solid #51A0DB;
     cursor:pointer;
     border-radius: 25px;
     border-radius: 25px 6px 6px 25px;
-    
 }
 
 .auto_br_buttons:disabled{
@@ -503,27 +498,29 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 }
 
 #auto_br_slots_container{
-    display:flex; /*set to display: none to make it disappear*/
+    display: none;
+    /*display:flex; set to display: none to make it disappear*/
     flex-direction: column;
-    /*gap: 4px;*/
-     gap: 8px;
-
-
+    gap: 8px;
 }
 
 .auto_br_slot{
     display:flex;
     flex-direction: row;
     justify-content: space-between;
-   
+    
 }
+
 
 .auto_br_slot > p { /*all the <p> that are childs of #auto_br_slot*/
     text-align: center;
+    /*min-width: 83px;
+    max-width: 83px;*/
     font-size: 16px;
     font-weight: 700;
     margin: auto 0px;
-    padding: 3px 9px;
+    max-height: 36px;
+    padding: 6px 0px;
     background: #444444;
     color: #ced4da;
     border: 1px solid #ced4da;
@@ -533,38 +530,39 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 
 #auto_br_headers{
     background-color: transparent;
-    
     padding: 0px;
 }
 
 .number_inputs{
+    max-width: 40px;
     height: 36px;
     font-size: 16px;
     background: #444444;
     color: #ced4da;
     border: none;
     border-radius: 6px;
-    padding: 0px 6px;
+    padding: 0px 12px;
 }
 
 </style>
 </head>
 <body >
     <div class="flex_container">
-        <p style="font-family: Neuropol; letter-spacing: -2px; font-size: 36px; margin: 0px;"><b><i>ESPclock</i></b></p>
+        <p style="font-family: Neuropol; letter-spacing: -2px; font-size: 36px; margin: 0px;"><b><i>EPTAclock</i></b></p>
         <form id="ssid_form">
             
                 <h3 style="margin: 0px 0px 0px 7px;">WiFi Settings</h3>
                 <p id="tip1" style="font-size:14px; margin: 0px 26px 18px 26px; color:#6e9cd1;"></p>
                 <label style="margin-left: 7px;" for="ssid_list">Available networks</label>
                    <div class="ssid_wrapper">
-                      <select id="ssid_list" name="ssid" style=" padding-left: 2px; color: #bec1c4;font-size: 15px; background-color: #444444;  height: 40px; width: 237px; border-radius: 6px 0px 0px 6px; border-color:transparent;border-style:none;"></select>
-                        <button type="button" id="refresh"  for="ssid_list" style="border-radius: 0px 6px 6px 0px;
-                                 border: none;
-                                cursor: pointer;width:40px; height:40px; background-color: #444444;">
-                                <svg style="width:30px; height:30px;  margin: 6px 8px 6px 1px; ">
-                                <use transform="scale(0.88)" href="#refresh_id" /></svg>
-                        </button>
+                      <select id="ssid_list" name="ssid" style=" padding-left: 2px; color: #bec1c4;font-size: 15px; background-color: #444444;  height: 40px; width: 237px; border-radius: 6px 0px 0px 6px; border-color:transparent;border-style:none;">
+                      </select>
+                      <button type="button" id="refresh"  for="ssid_list" style="border-radius: 0px 6px 6px 0px;
+                               border: none;
+                              cursor: pointer;width:40px; height:40px; background-color: #444444;">
+                              <svg style="width:30px; height:30px;  margin: 6px 8px 6px 1px; ">
+                              <use transform="scale(0.88)" href="#refresh_id" /></svg>
+                      </button>
                     </div>
 
                 <label style="padding-left: 7px; " for="pw">Password</label>
@@ -691,7 +689,6 @@ input[type="time"]::-webkit-calendar-picker-indicator {
             </div>
 
                 <div class="brightness_form" style="background-color:#1a1a1a;text-align: left; margin-top: 6px;border-style:solid; border-color: #3c3e3f;border-radius: 12px; border-width: 1px;">     
-                    <!--<h3 style="margin:18px 10px 0px 26px;">Display Settings</h3>-->
                     <button type="button" class="collapsible" style="width: 100%; padding:18px 10px 18px 26px;">Display Settings</button>
 
                     <div class="content">
@@ -803,68 +800,67 @@ input[type="time"]::-webkit-calendar-picker-indicator {
                             <button type="submit" id="timer" >START TIMER</button>
                         </div>
                     </div>
-                </div>-->
+                </div>          -->
 
                 <div class="othersettings_form" style="background-color:#1a1a1a;text-align: left; margin-top: 6px;border-style:solid; border-color: #3c3e3f;border-radius: 12px; border-width: 1px;">     
                     <button type="button" class="collapsible" style="padding:18px 10px 18px 26px; width: 100%;">Other Settings</button>
                     <div class="content" >
 
-
                         <p style="font-size: 16px; margin:0px 0px 0px 7px">Auto brightness settings</p>
                         <div id="auto_br_div">
-                            <button type="submit" class="auto_br_buttons" id="auto_br_std" value="std">STANDARD</button>
-                            <button disabled type="submit" class="auto_br_buttons" id="auto_br_cus" value="cus">CUSTOM</button>
-
-                        </div>
+                            <button disabled type="submit" class="auto_br_buttons" id="auto_br_std" value="std">STANDARD</button>
+                            <button type="submit" class="auto_br_buttons" id="auto_br_cus" value="cus">CUSTOM</button>
+                        </div> 
 
                         <form id="auto_br_slots_container" method="POST" target="_self">
-
-                            <!--yop--> 
                             
-                            <div class="auto_br_slot"> 
+                            <div class="auto_br_slot" > 
                                 <p id="auto_br_headers">Slot</p>
                                 <p id="auto_br_headers">Hour</p>
                                 <p id="auto_br_headers">Brightness</p>
+                                <!-- 
+                                <p id="auto_br_headers" style=" max-width: 83px; padding: 0px 16px 0px 2px;">Slot</p>
+                                <p id="auto_br_headers" style="min-width: 64px; max-width: 83px;">Hour</p>
+                                <p id="auto_br_headers" style="min-width: 64px; max-width: 83px;">Brightness</p>--> 
                             </div>
                             <div class="auto_br_slot"> 
-                                <p style="font-size: 18px;">1</p>
-                                <input required placeholder="hh" class="number_inputs" type="number" id="hour1" name="hour1" min="0" max="23">
-                                <input required placeholder="0-7" class="number_inputs" type="number" id="brig1" name="brig1" min="0" max="7">
-                            </div>
-
-                            <div class="auto_br_slot"> 
-                                <p style="font-size: 18px;">2</p>
-                                <input required placeholder="hh" class="number_inputs" type="number" id="hour2" name="hour2" min="0" max="23">
-                                <input required placeholder="0-7" class="number_inputs" type="number" id="brig2" name="brig2" min="0" max="7">
-                            </div>
-
-                            <div class="auto_br_slot"> 
-                                <p style="font-size: 18px;">3</p>
-                                <input required placeholder="hh" class="number_inputs" type="number" id="hour3" name="hour3" min="0" max="23">
-                                <input required placeholder="0-7" class="number_inputs" type="number" id="brig3" name="brig3" min="0" max="7">
+                                <p style="font-size: 18px; width: 36px;">1</p>
+                                <input disabled required value="0" placeholder="hh" class="number_inputs" type="number" id="hour1" name="hour1" min="0" max="23">
+                                <!--🟡🔴🟡🔴 MUST GROUP BOTH select and "hour" input in a new DIV !!!!🟡🔴🟡🔴 
+                                <select id="dayPeriod" > 
+                                    <option id="am_option" value="am">AM</option>
+                                    <option id="pm_option" value="pm">PM</option>
+                                </select>           -->
+                                <input disabled required value="0" placeholder="0-7" class="number_inputs" type="number" id="bright1" name="bright1" min="0" max="7">
                             </div>
 
                             <div class="auto_br_slot"> 
-                                <p style="font-size: 18px;">4</p>
-                                <input required placeholder="hh" class="number_inputs" type="number" id="hour4" name="hour4" min="0" max="23">
-                                <input required placeholder="0-7" class="number_inputs" type="number" id="brig4" name="brig4" min="0" max="7">
+                                <p style="font-size: 18px; width: 36px;">2</p>
+                                <input disabled required value="9" placeholder="hh" class="number_inputs" type="number" id="hour2" name="hour2" min="0" max="23">
+                                <input disabled required value="5" placeholder="0-7" class="number_inputs" type="number" id="bright2" name="bright2" min="0" max="7">
+                            </div>
+
+                            <div class="auto_br_slot"> 
+                                <p style="font-size: 18px;width: 36px; ">3</p>
+                                <input disabled required value="17" placeholder="hh" class="number_inputs" type="number" id="hour3" name="hour3" min="0" max="23">
+                                <input disabled required value="3" placeholder="0-7" class="number_inputs" type="number" id="bright3" name="bright3" min="0" max="7">
+                            </div>
+
+                            <div class="auto_br_slot"> 
+                                <p style="font-size: 18px;width: 36px;">4</p>
+                                <input disabled required value="20" placeholder="hh" class="number_inputs" type="number" id="hour4" name="hour4" min="0" max="23">
+                                <input disabled required value="1" placeholder="0-7" class="number_inputs" type="number" id="bright4" name="bright4" min="0" max="7">
                             </div>
 
                             <button class="savebuttons" id="save_custom_hr" type="submit" >UPDATE</button>
                         </form>
                       
-
-
-
-
-                        <!--C'è un GAP di troppo QUA!!!!!-->
                         <p style="font-size: 16px; margin:0px 0px 0px 7px; ">Configuration data</p>
                         <p id="tip2" style="display: none; font-size:14px; color:#ba4b4b; margin:0px 13px 0px"></p> 
                         <div class="two_buttons">
                             <button type="submit" id="deleteconf_id" value="0" style="margin: 0px;">DELETE</button>
                             <button type="submit" class="savebuttons" id="saveconf_id" value="1" >SAVE</button>
                         </div>
-                        
                     </div>
                 </div>
 
@@ -879,8 +875,6 @@ input[type="time"]::-webkit-calendar-picker-indicator {
                             <p style="margin:0px 0px 0px 6px;">min</p>
                     </span>
 
-                   
-
                 </div>
 
                 <div class="othersettings_form" style="background-color:#1a1a1a;text-align: left; margin-top: 6px;border-style:solid; border-color: #3c3e3f;border-radius: 12px; border-width: 1px;">     
@@ -889,7 +883,6 @@ input[type="time"]::-webkit-calendar-picker-indicator {
                         <p id="ip_addr" style="margin:4px 0px 4px 6px;">espclock_ip</p> 
                 </span>
                 </div>
-
 
             <p style="font-weight:450; background: linear-gradient(45deg,#a270ff,#ff0f3b);background-clip: text; margin: 4px 12px 0px 12px; ; color: transparent;">
             ESPclock v2.4.0 • A project by <strong>telepath</strong></p>
@@ -995,21 +988,19 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     function msToUptime(millis, ms_over){
                 //at least a day has passed
                 if(millis>= 86400000){   //days
-                    rem_d= millis%86400000;    //for hours
+                    rem_d= millis%86400000;    //for hours.     PS: rem_d == days remainder
                     dcounter.innerText = (49*ms_over) + Math.trunc((17*ms_over)/24) + Math.trunc(millis/86400000);
 
                     if(rem_d >= 3600000){   //calculate hours
                         hcounter.innerText = ((17*ms_over)%24) + Math.trunc((5*ms_over)/60) + Math.trunc(rem_d/3600000);
-                        //tothours = rem_d/3600000;
                         rem_h= rem_d%3600000;
                         if(rem_h <3600000){
-                              mcounter.innerText= ((5*ms_over)%60) + Math.trunc(rem_h/60000);
+                            mcounter.innerText= ((5*ms_over)%60) + Math.trunc(rem_h/60000);
                         }
                     }
                     else if(rem_d < 3600000){   //if millis are not enough to make an hour, then calculates minutes
                         hcounter.innerText = ((17*ms_over)%24) + Math.trunc((5*ms_over)/60);
                         mcounter.innerText= ((5*ms_over)%60) + Math.trunc(rem_d/60000);
-                        //totmin= rem_d/60000;
                     }
                 }
 
@@ -1093,21 +1084,27 @@ function its_ringing(){
                 networkFetch("/scan");    
             }
 
-            if(data.br_auto ===true){
+            if(data.br_auto===true){
                 slider.setAttribute("disabled", "");
                 bright_auto.setAttribute("checked", "");
             }
 
-            if(data.blink === false){
+            if(data.blink===false){
                 blink.removeAttribute("checked", "");
 
             }
 
-            if(data.twelve===true){
+            if(data.twelve===true){ //🟡🔴🟡🔴🟡 se 12HOUR è ON. devi anche inserire I toggle per AM/PM !!!!!!!!
                 twelve.setAttribute("checked", "");
+                const number_inp = document.getElementsByClassName("number_inputs");
+
+                for(let i=0; i < number_inp.length; i++){
+                    number_inp[i].setAttribute("min", "1");
+                    number_inp[i].setAttribute("max", "12");
+                }
             }
 
-            if(data.lz===true){
+            if(data.lz===true){ //leading zero
                 document.getElementById("lead0_togg").setAttribute("checked", "");
             }
 
@@ -1136,6 +1133,26 @@ function its_ringing(){
             if(data.ip){
                 document.getElementById("ip_addr").innerText = data.ip;
             }
+
+            //NEW!!🔴🟡🔴🟡🔴🟡🔴🟡🔴🟡🔴🟡 for AUTO_BR_SETTINGs
+            /*if(data.auto_br_sett === "std"){  <-- però lui di base è già in STD mode
+                ... .style.display = "none";
+            }
+            
+            if(data.auto_br_sett === "cus"){
+                const numberInputs = document.getElementsByClassName("number_inputs");
+        
+                for(let i=0; i < numberInputs.length; i++){
+                    numberInputs[i].removeAttribute("disabled", "");
+                }
+
+                auto_br_cus.setAttribute("disabled", "");
+                auto_br_std.removeAttribute("disabled", "");
+
+                auto_br_container.style.display = "flex";
+            
+            }
+            */
         });
         
         fetch("/alcheck")
@@ -1391,11 +1408,21 @@ function its_ringing(){
     }
 
             //onChange() event is used for SLIDER
-            const slider = document.getElementById("brightness");
+            const slider = document.getElementById("brightness");   // BRIGHNESS SLIDE 0-7
             const br_tag = document.getElementById("brp");  //displays actual brightness
                
-            slider.onchange= function(){
+            /*slider.onchange= function(){ ||||||||TO DELETE !!!!!!!!!!
                 //br_tag.textContent = slider.value; //this shows the current brightness value (==slider.value)
+                fetch("/slider", {
+                    method: "POST",
+                    headers: {
+                        'Content-Type': "application/json"
+                    },
+                    body: JSON.stringify({"bgt": this.value})
+                })   
+            }*/
+
+            function editBrightness() {
                 fetch("/slider", {
                     method: "POST",
                     headers: {
@@ -1408,9 +1435,9 @@ function its_ringing(){
             function update_brightness_tag(){
                 br_tag.innerText = slider.value;
             }
-        
+            
+            slider.addEventListener("change", editBrightness );
             slider.addEventListener("input", update_brightness_tag );
-            //slider.addEventListener("change", )
 
             const blink = document.getElementById("blink_togg"); 
 
@@ -1448,7 +1475,8 @@ function its_ringing(){
             }
 
             const twelve= document.getElementById("twelve");
-            twelve.onchange = function(){      
+            twelve.onchange = function(){
+1
                 fetch("/twelve", {
                     method: "POST",
                     headers: {
@@ -1456,6 +1484,22 @@ function its_ringing(){
                     },            
                     body: JSON.stringify({"tw": this.checked ? true : false}) 
                 })
+
+                const number_inp = document.getElementsByClassName("number_inputs");
+
+                if(this.checked){   //if 12hour mode is on
+                    //🟡🔴🟡🔴🟡 se 12HOUR è ON. devi anche inserire I toggle per AM/PM !!!!!!!!
+                    for(let i=0; i < number_inp.length; i++){
+                        number_inp[i].setAttribute("min", "1");
+                        number_inp[i].setAttribute("max", "12");
+                    }
+                }
+                else{
+                    for(let i=0; i < number_inp.length; i++){
+                        number_inp[i].setAttribute("min", "0");
+                        number_inp[i].setAttribute("max", "24");
+                    }
+                }                
             }
 
             //leading zero: if OFF, it displays hours like 09:30 as 9:30
@@ -1606,17 +1650,40 @@ mute_but.addEventListener("click", mute);
 
 const auto_br_std = document.getElementById("auto_br_std");
 const auto_br_cus = document.getElementById("auto_br_cus");
+const auto_br_container = document.getElementById("auto_br_slots_container");
 
 function auto_brightness_settings(){
     if(this.value === "std"){
         //must hide the form with display: none
+
         auto_br_std.setAttribute("disabled", "");
         auto_br_cus.removeAttribute("disabled", "");
+
+        // disable all of the numberinputs
+        const numberInputs = document.getElementsByClassName("number_inputs");
+        for(let i=0; i < numberInputs.length; i++){
+            numberInputs[i].setAttribute("disabled", "");
+        }
+
+        auto_br_container.style.display = "none";
+
+
     }
-    else{
-        //must show the form
+    else{//IF CUSTOM IS PRESSED
+
+        //1. must show the form [ OK ]
+        //2. remove disabled from all the number inputs [OK]
+
+        const numberInputs = document.getElementsByClassName("number_inputs");
+        
+        for(let i=0; i < numberInputs.length; i++){
+            numberInputs[i].removeAttribute("disabled", "");
+        }
+
         auto_br_cus.setAttribute("disabled", "");
         auto_br_std.removeAttribute("disabled", "");
+
+        auto_br_container.style.display = "flex";
     }
 }
 
@@ -1624,43 +1691,54 @@ auto_br_std.addEventListener("click", auto_brightness_settings);
 auto_br_cus.addEventListener("click", auto_brightness_settings);
 
 //----
-const save_custom_hr = document.getElementById("save_custom_hr");
+const save_custom_hour = document.getElementById("save_custom_hr"); //button
 
 const hours = [
                document.getElementById("hour1"),
                document.getElementById("hour2"),
                document.getElementById("hour3"),
                document.getElementById("hour4")
-            ];
+            ];  
 
-               
-/*
-const hour1 = document.getElementById("hour1");
-const hour2 = document.getElementById("hour2");
-const hour3 = document.getElementById("hour3");
-const hour4 = document.getElementById("hour4");*/
+const auto_brighness_inputs = [
+    document.getElementById("bright1"),
+    document.getElementById("bright2"),
+    document.getElementById("bright3"),
+    document.getElementById("bright4")
+]
 
-const brig1 = document.getElementById("brig1");
-const brig2 = document.getElementById("brig2");
-const brig3 = document.getElementById("brig3");
-const brig4 = document.getElementById("brig4");
-
-function auto_brightness_custom(){
-    
-    let h_iter = "hour";
-
-    for(i=0; i<4; i++){
-
-        if(hours[i].checkValidity() === false){
-            hours[i].style.border = "1px solid #BA1E16";
-            alert(`Invalid value in hour${i+1} !`);
-        }
-
-    }
-   
+function checkValues24hr(){
+    (this.value < 0 || this.value > 23) ? this.style.outline = "2px solid #BA1E16" : this.style.outline = "none";
 }
 
-save_custom_hr.addEventListener("click", auto_brightness_custom);
+function checkBrightnessValues(){
+    (this.value < 0 || this.value > 7) ? this.style.outline = "2px solid #BA1E16" : this.style.outline = "none";
+}
+
+//binding an event listener to html-elements of an array
+hours.forEach( (hourInput) => { hourInput.addEventListener("input", checkValues24hr) });
+auto_brighness_inputs.forEach( (brightnessInput) => { brightnessInput.addEventListener("input", checkBrightnessValues) });
+
+
+function auto_brightness_custom(){
+
+    let check1, check2 = true;
+    hours.forEach( (item, index) => { if(item.checkValidity() === false){ alert(`Invalid value in Hour${index+1} !`); check1 = false }} );
+    auto_brighness_inputs.forEach( (item, index) => { if(item.checkValidity() === false){alert(`Invalid value in Brightness${index+1} !`); check2 = false}}  );
+   /*for(i=0; i<4; i++){
+        if(hours[i].checkValidity() === false){
+            //hours[i].style.outline = "1px solid #BA1E16";
+            alert(`Invalid value in hour${i+1} !`);
+        }
+    }*/
+
+    if(check1 === true && check2 === true){
+        // IF checks are OK proceed with fetch !!! 🔴🟡🔴YOP🔴🟡🔴
+
+    }
+}
+
+save_custom_hour.addEventListener("click", auto_brightness_custom);
 
 
 //----------CONFIG SETTINGS-------------------------------
